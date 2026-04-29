@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      String   @default("student") // "student" or "admin"
+  createdAt DateTime @default(now())
+  application Application?
+}
+
+model OTP {
+  id        Int      @id @default(autoincrement())
+  email     String
+  code      String
+  expiresAt DateTime
+}
+
+model Application {
+  id              Int      @id @default(autoincrement())
+  user            User     @relation(fields: [userId], references: [id])
+  userId          Int      @unique
+  personalDetails String // JSON string
+  educationDetails String // JSON string
+  performanceDetails String // JSON string
+  familyDetails    String // JSON string
+  incomeDetails    String // JSON string
+  essay           String
+  score           Int      @default(0)
+  status          String   @default("pending") // "pending", "shortlisted", "approved", "rejected"
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  documents       Document[]
+}
+
+model Document {
+  id            Int      @id @default(autoincrement())
+  application   Application @relation(fields: [applicationId], references: [id])
+  applicationId Int
+  name          String
+  fileUrl       String
+  status        String   @default("uploaded") // "uploaded", "verified", "rejected"
+  createdAt     DateTime @default(now())
+}

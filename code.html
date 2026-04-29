@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard | Sheikh Abubakr Foundation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#cbffc2",
+                        "inverse-primary": "#88d982",
+                        "on-background": "#1a1c1c",
+                        "surface": "#f9f9f9",
+                        "primary": "#0d631b",
+                        "secondary": "#2a6b2c",
+                        "secondary-fixed-dim": "#91d78a",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#2e7d32",
+                        "on-tertiary-container": "#e8f5e9",
+                        "tertiary-fixed": "#d9e6da",
+                        "tertiary": "#4d5950",
+                        "background": "#f9f9f9",
+                        "surface-container-highest": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#002204",
+                        "primary-fixed-dim": "#88d982",
+                        "outline": "#707a6c",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#bdcabe",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "surface-container": "#eeeeee",
+                        "on-secondary-container": "#307231",
+                        "secondary-container": "#acf4a4",
+                        "on-secondary-fixed": "#002203",
+                        "on-tertiary-fixed-variant": "#3e4a41",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#40493d",
+                        "surface-container-low": "#f3f3f3",
+                        "tertiary-container": "#657167",
+                        "outline-variant": "#bfcaba",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#005312",
+                        "surface-bright": "#f9f9f9",
+                        "surface-tint": "#1b6d24",
+                        "on-tertiary-fixed": "#131e17",
+                        "inverse-surface": "#2f3131",
+                        "primary-fixed": "#a3f69c",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-secondary-fixed-variant": "#0c5216",
+                        "secondary-fixed": "#acf4a4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "40px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "button": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-bold": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "button": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #F5F5F5; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-shadow-low { box-shadow: 0px 2px 12px rgba(0,0,0,0.05); }
+        .custom-shadow-high { box-shadow: 0px 8px 24px rgba(0,0,0,0.08); }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 4px 16px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased bg-background">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="h-screen w-64 border-r fixed left-0 top-0 bg-white dark:bg-neutral-900 border-neutral-100 dark:border-neutral-800 flex flex-col py-8 gap-y-2 z-50">
+<div class="text-lg font-black text-green-800 dark:text-green-400 px-4 mb-8">
+            Sheikh Abubakr Foundation
+        </div>
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">A</div>
+<div>
+<p class="font-label-bold text-on-surface">Admin Portal</p>
+<p class="text-[10px] text-outline uppercase tracking-wider">Phase 1: Pending</p>
+</div>
+</div>
+</div>
+<nav class="flex-1">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center px-6 py-3 text-green-700 dark:text-green-400 font-bold bg-green-50 dark:bg-green-900/20 border-r-4 border-green-700 scale-100 active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-3 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="edit_note">edit_note</span>
+<span class="font-body-sm">Application</span>
+</a>
+<a class="flex items-center px-6 py-3 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="cloud_upload">cloud_upload</span>
+<span class="font-body-sm">Documents</span>
+</a>
+<a class="flex items-center px-6 py-3 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm">Interview</span>
+</a>
+<a class="flex items-center px-6 py-3 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+<span class="font-body-sm">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 px-4 border border-primary text-primary font-button rounded-lg hover:bg-green-50 transition-colors">
+                Need Help?
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen p-xl">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-xl">
+<div>
+<h1 class="font-headline-lg text-on-surface">Application Overview</h1>
+<p class="text-outline font-body-md mt-1">Manage and track student scholarship journey across all batches.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-2 bg-primary text-on-primary font-button px-lg py-sm rounded-lg hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                    Export CSV
+                </button>
+</div>
+</header>
+<!-- Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-xl">
+<div class="bg-white p-lg rounded-xl custom-shadow-low card-hover">
+<p class="text-outline font-label-bold uppercase">Total Applicants</p>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-md text-on-surface">2,540</span>
+<span class="text-green-700 font-label-bold text-[10px]">+12%</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl custom-shadow-low card-hover">
+<p class="text-outline font-label-bold uppercase">Pending Review</p>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-md text-on-surface">184</span>
+<span class="text-amber-600 font-label-bold text-[10px]">Action Req.</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl custom-shadow-low card-hover">
+<p class="text-outline font-label-bold uppercase">Shortlisted</p>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-md text-on-surface">412</span>
+<span class="text-outline font-label-bold text-[10px]">Batch 2024</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl custom-shadow-low card-hover">
+<p class="text-outline font-label-bold uppercase">Funds Allocated</p>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-md text-on-surface">78%</span>
+<div class="flex-1 h-1.5 bg-tertiary-fixed rounded-full ml-2">
+<div class="h-full bg-primary rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Filters & Search Bar -->
+<section class="bg-white p-lg rounded-xl custom-shadow-low mb-lg">
+<div class="flex flex-col lg:flex-row gap-lg items-center">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary font-body-sm transition-all outline-none" placeholder="Search by name, ID, or email..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-md w-full lg:w-auto">
+<div class="flex flex-col gap-1">
+<label class="font-label-bold text-outline uppercase ml-1">Status</label>
+<select class="border border-outline-variant rounded-lg px-4 py-2 font-body-sm focus:ring-primary focus:border-primary min-w-[140px]">
+<option>All Statuses</option>
+<option>Pending</option>
+<option>Shortlisted</option>
+<option>Rejected</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-bold text-outline uppercase ml-1">Batch</label>
+<select class="border border-outline-variant rounded-lg px-4 py-2 font-body-sm focus:ring-primary focus:border-primary min-w-[140px]">
+<option>2024 - Fall</option>
+<option>2024 - Spring</option>
+<option>2023 - Winter</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-bold text-outline uppercase ml-1">Min Score</label>
+<select class="border border-outline-variant rounded-lg px-4 py-2 font-body-sm focus:ring-primary focus:border-primary min-w-[100px]">
+<option>70+</option>
+<option>80+</option>
+<option>90+</option>
+</select>
+</div>
+<div class="flex items-end">
+<button class="p-3 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Large Data Table -->
+<section class="bg-white rounded-xl custom-shadow-low overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container border-b border-neutral-200">
+<tr>
+<th class="px-lg py-md font-label-bold text-on-surface-variant uppercase">Student Name</th>
+<th class="px-lg py-md font-label-bold text-on-surface-variant uppercase">Application ID</th>
+<th class="px-lg py-md font-label-bold text-on-surface-variant uppercase">Batch</th>
+<th class="px-lg py-md font-label-bold text-on-surface-variant uppercase">Score</th>
+<th class="px-lg py-md font-label-bold text-on-surface-variant uppercase">Status</th>
+<th class="px-lg py-md font-label-bold text-on-surface-variant uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-100">
+<!-- Row 1 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a male student wearing glasses in a academic setting with soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwy_JHgazQk70cWtmV8DQIPR5uBIwW5BXWJ_J7Hs1voEHD3OMYVTb8DxFnBABePccOjIxQ80jPSC5b5SfAaqlMPhAAIVETiDn0mxUbG_belXASp8DZnRzGZrN0Mm1xtARv3SvPq9aV-pAa8jPP4xdpKPn5z81_3SV7GyUumazc7prNeWUX7bkUXQ-AnxUYBamXiOJWTots5xC9owO9s_RWPCWuhPixEz4syXZsF7l9YxTFZua0LmLAlPOF3uZhMIoGOb9f_bIBfTPb"/>
+</div>
+<span class="font-body-md font-semibold">Ahmed Ibrahim</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-outline">#SAF-2024-001</td>
+<td class="px-lg py-md font-body-sm">2024-Fall</td>
+<td class="px-lg py-md font-body-sm">92 / 100</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 rounded-full bg-secondary-container/50 text-on-secondary-container text-[11px] font-bold uppercase tracking-wider">Shortlisted</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-primary hover:bg-green-50 rounded transition-colors" title="Open Profile">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="px-3 py-1.5 text-error hover:bg-error-container/20 rounded font-button text-[12px] transition-colors">
+                                        Reject
+                                    </button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a young woman smiling in a bright modern library with books in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3a29SqTvXpn_2KsIGedLbTKXuj7w9Arjxn0yj9loxRsO4nIlbtTC-YWxkIZ7PYlkHRv4HFfSW6S_Ubm45aPXtXyN-GzBapmIzDR9CUz95bQjeRHxZK4UHVKQ2fMySUm-TBdeoCfDuieHsWvodFFURNZutL2WadUfLlZAhhyRgCbgFY3SisJXBDC0aXU_dAHBdoA9_0bdn604Qna62EHuSEgsrU39gzCMn6yGRpasN3iIIkdSisd34fyEty82CnmLMkQ1k3VPfdUgp"/>
+</div>
+<span class="font-body-md font-semibold">Fatima Zahra</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-outline">#SAF-2024-042</td>
+<td class="px-lg py-md font-body-sm">2024-Fall</td>
+<td class="px-lg py-md font-body-sm">88 / 100</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wider">Pending Review</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-primary text-on-primary rounded font-button text-[12px] hover:opacity-90 transition-all">
+                                        Shortlist
+                                    </button>
+<button class="p-2 text-outline hover:bg-neutral-100 rounded transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a focused student in a university hallway with soft natural lighting and minimalist architectural lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYK4zoZ1qThfXOtryh-7uQA1l61-oXUJZche9ZoaWuvBx47VYfB5mrqDfnX0eHiSyK8CJRxvbtLRLOfnQqX-QsSC45AXDAzmszfJYS5x8uMTWEGgj33h5aBOyVVhFAL1Cwk8FVdhlKZv4dqsMwa1tv6p2YqMFneQpgyRoRThcoyeMX1U-Vu0prtqn33h2oxzLqGE6XLQw4xvKovGQ1XE9xGHDrgoGENhCpNn_bcT24_N_d-K8V7NZALfjbpUM16vLnKJQh1PKv9QhL"/>
+</div>
+<span class="font-body-md font-semibold">Omar Hassan</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-outline">#SAF-2024-118</td>
+<td class="px-lg py-md font-body-sm">2024-Spring</td>
+<td class="px-lg py-md font-body-sm">76 / 100</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 rounded-full bg-neutral-200 text-neutral-600 text-[11px] font-bold uppercase tracking-wider">In Review</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-primary hover:bg-green-50 rounded transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="px-3 py-1.5 text-error hover:bg-error-container/20 rounded font-button text-[12px] transition-colors">
+                                        Reject
+                                    </button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="thoughtful young student with soft warm studio lighting against a clean neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBV4rnTY1sAbJjUOP8PUL479UGd2Hx5Zk23_MD3VCk3FDPSuSkbnzSsazPMU4HbZvMtBP0P9QmSrGwQULrbYaGtFlpEhvbjoEmjJ5QUR8rOKiZl5unzuNKK8g2tNx84x_ZdvcTXhgp-lb3UCwZoLeMSeCK9fFbDzLXxBB_GjgEu6kcI-zelXKDVySleAYPUiAInqWf1xTO-MzLeLCU2FOCCyDW6iPXJRe4oB11vcZ8R41eiN-kt2LwSdwMN-KepmGas5wua9JK0lXJ"/>
+</div>
+<span class="font-body-md font-semibold">Layla Mahmoud</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-outline">#SAF-2024-089</td>
+<td class="px-lg py-md font-body-sm">2024-Fall</td>
+<td class="px-lg py-md font-body-sm">95 / 100</td>
+<td class="px-lg py-md">
+<span class="px-3 py-1 rounded-full bg-secondary-container/50 text-on-secondary-container text-[11px] font-bold uppercase tracking-wider">Shortlisted</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-primary hover:bg-green-50 rounded transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="px-3 py-1.5 text-error hover:bg-error-container/20 rounded font-button text-[12px] transition-colors">
+                                        Reject
+                                    </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-surface-container-low px-lg py-md flex items-center justify-between border-t border-neutral-100">
+<span class="font-body-sm text-outline">Showing 1 to 4 of 2,540 applicants</span>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded hover:bg-white transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 bg-primary text-on-primary rounded font-button">1</button>
+<button class="w-10 h-10 hover:bg-white border border-transparent hover:border-outline-variant rounded font-button transition-colors">2</button>
+<button class="w-10 h-10 hover:bg-white border border-transparent hover:border-outline-variant rounded font-button transition-colors">3</button>
+<span class="flex items-center px-2">...</span>
+<button class="w-10 h-10 hover:bg-white border border-transparent hover:border-outline-variant rounded font-button transition-colors">25</button>
+<button class="p-2 border border-outline-variant rounded hover:bg-white transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Footer (Authority: JSON) -->
+<footer class="w-full py-12 border-t mt-xl bg-neutral-50 dark:bg-neutral-950 border-neutral-200 dark:border-neutral-800 grid grid-cols-1 md:grid-cols-2 gap-8 px-6 max-w-[1200px] mx-auto text-center md:text-left">
+<div>
+<p class="font-['Inter'] text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">© 2024 Sheikh Abubakr Foundation (SAF). Empowering Academic Excellence.</p>
+</div>
+<div class="flex gap-6 md:justify-end">
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 hover:text-green-600 transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 hover:text-green-600 transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 hover:text-green-600 transition-colors" href="#">FAQ</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 hover:text-green-600 transition-colors" href="#">Support</a>
+</div>
+</footer>
+</main>
+</body></html>
